@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NuraLumi — Wellness & Beauty Tech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --rose:#EAC8C1;
+      --gold:#D4A373;
+      --cream:#F9F7F5;
+      --dark:#2C302E;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--cream);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    .container{
+      max-width:1280px;
+      margin:auto;
+      padding:0 32px;
+    }
+
+    /* NAV */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(249,247,245,.75);
+      border-bottom:1px solid rgba(212,163,115,.12);
+    }
+
+    .nav-wrapper{
+      height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      font-size:34px;
+      font-weight:700;
+      letter-spacing:-.05em;
+    }
+
+    .logo span{
+      color:var(--gold);
+      font-style:italic;
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .menu{
+      display:flex;
+      gap:42px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:var(--dark);
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .menu a:hover{
+      color:var(--gold);
+    }
+
+    .nav-btn{
+      height:48px;
+      padding:0 24px;
+      border-radius:999px;
+      border:none;
+      background:var(--gold);
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 18px 40px rgba(212,163,115,.3);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+      radial-gradient(circle at 75% 35%, rgba(234,200,193,.45), transparent 30%),
+      linear-gradient(135deg,#F9F7F5 0%,#fff 55%,#f8ebe7 100%);
+      padding-top:90px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      padding:12px 18px;
+      border-radius:999px;
+      background:rgba(234,200,193,.32);
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:28px;
+    }
+
+    h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:92px;
+      line-height:.92;
+      font-weight:600;
+      letter-spacing:-.05em;
+      margin-bottom:24px;
+    }
+
+    h1 span{
+      color:var(--gold);
+      font-style:italic;
+    }
+
+    .hero p{
+      font-size:21px;
+      line-height:1.7;
+      color:rgba(44,48,46,.72);
+      max-width:580px;
+      margin-bottom:40px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .primary-btn{
+      height:60px;
+      padding:0 34px;
+      border-radius:999px;
+      border:none;
+      background:var(--gold);
+      color:white;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+      box-shadow:0 22px 44px rgba(212,163,115,.32);
+      transition:.3s;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .secondary-link{
+      text-decoration:none;
+      color:var(--dark);
+      font-weight:700;
+    }
+
+    /* HERO CARD */
+
+    .hero-visual{
+      position:relative;
+      height:640px;
+      border-radius:48px;
+      background:linear-gradient(145deg,#EAC8C1,#fff0ec);
+      overflow:hidden;
+      box-shadow:0 40px 100px rgba(44,48,46,.14);
+    }
+
+    .hero-visual::before{
+      content:"";
+      position:absolute;
+      width:380px;
+      height:380px;
+      border-radius:50%;
+      background:rgba(255,255,255,.42);
+      top:90px;
+      right:40px;
+      filter:blur(14px);
+    }
+
+    .hero-visual::after{
+      content:"";
+      position:absolute;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:rgba(212,163,115,.22);
+      left:50px;
+      bottom:50px;
+      filter:blur(20px);
+    }
+
+    .glass-card{
+      position:absolute;
+      inset:60px;
+      border-radius:36px;
+      border:1px solid rgba(255,255,255,.45);
+      background:rgba(255,255,255,.16);
+      backdrop-filter:blur(12px);
+      padding:44px;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .glass-card h2{
+      font-family:'Cormorant Garamond',serif;
+      color:white;
+      font-size:62px;
+      line-height:.9;
+      max-width:280px;
+      text-shadow:0 12px 30px rgba(0,0,0,.12);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:110px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .section-title h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:72px;
+      line-height:.95;
+      margin-bottom:18px;
+      font-weight:600;
+      letter-spacing:-.04em;
+    }
+
+    .section-title p{
+      font-size:19px;
+      line-height:1.8;
+      color:rgba(44,48,46,.7);
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:28px;
+      margin-top:70px;
+    }
+
+    .product{
+      background:white;
+      border-radius:34px;
+      padding:28px;
+      border:1px solid rgba(234,200,193,.55);
+      box-shadow:0 20px 50px rgba(44,48,46,.05);
+      transition:.3s;
+    }
+
+    .product:hover{
+      transform:translateY(-8px);
+    }
+
+    .icon{
+      height:180px;
+      border-radius:26px;
+      background:linear-gradient(145deg,#F9F7F5,#fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:72px;
+      margin-bottom:24px;
+    }
+
+    .product h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:40px;
+      line-height:.95;
+      margin-bottom:16px;
+      font-weight:600;
+    }
+
+    .product p{
+      color:rgba(44,48,46,.7);
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .tag{
+      margin-top:18px;
+      color:var(--gold);
+      font-weight:800;
+      font-size:14px;
+    }
+
+    /* TRUST */
+
+    .trust{
+      background:white;
+    }
+
+    .trust-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:28px;
+    }
+
+    .trust-card{
+      background:var(--cream);
+      border-radius:34px;
+      padding:42px;
+      text-align:center;
+    }
+
+    .trust-card h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:42px;
+      margin-bottom:12px;
+    }
+
+    .trust-card p{
+      color:rgba(44,48,46,.68);
+      line-height:1.7;
+    }
+
+    /* TESTIMONIALS */
+
+    .dark{
+      background:var(--dark);
+      color:white;
+    }
+
+    .dark .section-title p{
+      color:rgba(255,255,255,.72);
+    }
+
+    .quotes{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:24px;
+      margin-top:60px;
+    }
+
+    .quote{
+      padding:30px;
+      border-radius:30px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      line-height:1.8;
+    }
+
+    .quote span{
+      display:block;
+      margin-top:20px;
+      color:var(--rose);
+      font-weight:700;
+    }
+
+    /* CTA */
+
+    .cta{
+      text-align:center;
+      background:linear-gradient(180deg,#fff,var(--cream));
+    }
+
+    .cta h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:78px;
+      line-height:.95;
+      max-width:900px;
+      margin:auto auto 24px;
+    }
+
+    .cta p{
+      max-width:760px;
+      margin:auto auto 40px;
+      color:rgba(44,48,46,.72);
+      line-height:1.8;
+      font-size:19px;
+    }
+
+    footer{
+      padding:50px 0;
+      text-align:center;
+      border-top:1px solid rgba(212,163,115,.15);
+      color:rgba(44,48,46,.55);
+    }
+
+    @media(max-width:1100px){
+
+      h1{
+        font-size:62px;
+      }
+
+      .hero-grid,
+      .products,
+      .trust-grid,
+      .quotes{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding:140px 0 80px;
+      }
+
+      .hero-visual{
+        height:500px;
+      }
+
+      .section-title h2,
+      .cta h2{
+        font-size:54px;
+      }
+
+      .menu{
+        display:none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-wrapper">
+
+      <div class="logo">
+        Nura<span>Lumi</span>
+      </div>
+
+      <div class="menu">
+        <a href="#">Início</a>
+        <a href="#">Produtos</a>
+        <a href="#">Benefícios</a>
+        <a href="#">Contato</a>
+      </div>
+
+      <button class="nav-btn">
+        Explorar coleção
+      </button>
+
+    </div>
+  </nav>
+
+  <div class="hero">
+
+    <div class="container hero-grid">
+
+      <div>
+
+        <div class="badge">
+          Eco-Luxury Wellness em Casa
+        </div>
+
+        <h1>
+          Resultados de clínica.
+          <span>No conforto da sua casa.</span>
+        </h1>
+
+        <p>
+          Tecnologia estética avançada, autocuidado premium e bem-estar inteligente — com envio nacional, sem taxas surpresa e sem espera internacional.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn">
+            Explorar coleção
+          </button>
+
+          <a class="secondary-link" href="#">
+            Conhecer produtos →
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="glass-card">
+          <h2>
+            Luz que transforma.
+          </h2>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>
+          A nova era do autocuidado começou
+        </h2>
+
+        <p>
+          Uma curadoria de tecnologias de spa, estética e bem-estar para quem busca uma rotina prática, elegante e confiável.
+        </p>
+      </div>
+
+      <div class="products">
+
+        <div class="product">
+          <div class="icon">🌙</div>
+
+          <h3>Máscara LED Facial</h3>
+
+          <p>
+            Terapia de luz para estimular colágeno, melhorar a aparência da acne e trazer mais viço à pele.
+          </p>
+
+          <div class="tag">
+            Tratamento dermatológico em casa
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="icon">⚡</div>
+
+          <h3>Lifting Inteligente</h3>
+
+          <p>
+            Microcorrentes para drenagem, contorno facial e aparência mais firme em poucos minutos.
+          </p>
+
+          <div class="tag">
+            Efeito visual imediato
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="icon">💻</div>
+
+          <h3>Corretor Postural</h3>
+
+          <p>
+            Vibra suavemente ao detectar má postura. Ideal para quem trabalha longas horas no computador.
+          </p>
+
+          <div class="tag">
+            Alívio para o home office
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="icon">🍃</div>
+
+          <h3>Kit Gua Sha</h3>
+
+          <p>
+            Pedras de jade e quartzo para drenagem facial, relaxamento e um ritual botânico premium.
+          </p>
+
+          <div class="tag">
+            Beleza natural e sensorial
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="trust">
+
+    <div class="container">
+
+      <div class="trust-grid">
+
+        <div class="trust-card">
+          <h3>Envio nacional</h3>
+
+          <p>
+            Produtos despachados no Brasil com mais agilidade e previsibilidade.
+          </p>
+        </div>
+
+        <div class="trust-card">
+          <h3>Sem taxa surpresa</h3>
+
+          <p>
+            Sem risco de cobrança alfandegária de compra internacional.
+          </p>
+        </div>
+
+        <div class="trust-card">
+          <h3>Compra segura</h3>
+
+          <p>
+            Fornecedores nacionais, nota fiscal e suporte em português.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dark">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <h2>
+          Rotinas reais. Resultados reais.
+        </h2>
+
+        <p>
+          Espaço ideal para vídeos de clientes, reviews, antes e depois e conteúdos gerados por usuários.
+        </p>
+
+      </div>
+
+      <div class="quotes">
+
+        <div class="quote">
+          "A máscara LED virou meu momento favorito do dia."
+          <span>— Cliente NuraLumi</span>
+        </div>
+
+        <div class="quote">
+          "O massageador deixa meu rosto com aparência mais descansada."
+          <span>— Cliente NuraLumi</span>
+        </div>
+
+        <div class="quote">
+          "Uso o corretor trabalhando e minha lombar agradece."
+          <span>— Cliente NuraLumi</span>
+        </div>
+
+        <div class="quote">
+          "Chegou rápido e sem ansiedade de importação."
+          <span>— Cliente NuraLumi</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta">
+
+    <div class="container">
+
+      <h2>
+        O novo luxo é cuidar de si com inteligência.
+      </h2>
+
+      <p>
+        Escolha seu ritual NuraLumi e transforme pequenos minutos do dia em autocuidado visível.
+      </p>
+
+      <button class="primary-btn">
+        Comprar agora
+      </button>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2025 NuraLumi — Wellness & Beauty Tech
+  </footer>
+
+</body>
+</html>
